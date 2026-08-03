@@ -1,0 +1,39 @@
+name: FlakeSentry
+description: Upload normalized Jest or Pytest JUnit evidence to FlakeSentry
+inputs:
+  reports:
+    description: Newline-delimited relative JUnit report globs
+    required: true
+  framework:
+    description: JUnit producer, either jest or pytest
+    required: true
+  api-base-url:
+    description: HTTPS FlakeSentry API base URL
+    required: true
+  runtime-name:
+    description: Runtime name, such as node or python
+    required: true
+  runtime-version:
+    description: Exact runtime version used by the test job
+    required: true
+  job-key:
+    description: Stable logical job identity supplied by the workflow author
+    required: true
+  matrix-json:
+    description: JSON object containing only explicitly allowed matrix values
+    required: false
+    default: "{}"
+  matrix-keys:
+    description: JSON array allowlisting every key accepted from matrix-json
+    required: false
+    default: "[]"
+  local-mode:
+    description: Permit loopback HTTP endpoints for local tests only
+    required: false
+    default: "false"
+runs:
+  using: node24
+  main: packages/action/dist/index.cjs
+branding:
+  icon: check-circle
+  color: yellow
